@@ -6,13 +6,14 @@ import {
     getTradesBySymbol
 } from '../controllers/trade.controller.js';
 import { checkAuth } from '../middlewares/checkAuth.js';
+import {marketSessionMiddleware} from '../middlewares/marketSession.js';
 
 const tradeRouter = Router();
 
 tradeRouter.use(checkAuth);
 
-tradeRouter.post('/buy',              executeBuy);
-tradeRouter.post('/sell',             executeSell);
+tradeRouter.post('/buy',    marketSessionMiddleware,          executeBuy);
+tradeRouter.post('/sell',    marketSessionMiddleware,          executeSell);
 tradeRouter.get('/history',           getTradeHistory);
 tradeRouter.get('/history/:symbol',   getTradesBySymbol);
 

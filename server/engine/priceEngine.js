@@ -2,6 +2,7 @@ import cron from 'node-cron';
 import Stock from '../models/stock.model.js';
 import PriceHistory from '../models/priceHistory.model.js';
 import redisClient from '../config/redis.config.js';
+import { warmPriceHistoryCache } from '../helpers/stock.helper.js';
 
 import {
     calculateRSI,
@@ -63,10 +64,10 @@ Redis Helpers
 --------------------------------------------
 */
 const pushCandleToCache = async (symbol, candle) => {
-    await redisClient.lPush(
-        `stock:${symbol}:history`,
-        JSON.stringify(candle)
-    );
+    const key = `stock:${symbol}:history`;
+
+    await redisClient.lPush(key, JSON.stringify(candle));
+    await redisClient.lTrim(key, 0, 299);
 };
 
 const invalidateStockCache = async (symbol) => {
@@ -187,6 +188,7 @@ const tickStock = async (stock) => {
     stock.rsi = rsi.value;
     stock.macdSignal = macd.macdSignal;
     stock.compositeSignal = getCompositeSignal(rsi, macd);
+    stock.dayChange = +((newPrice - dayOpen) / dayOpen * 100).toFixed(2);
 
     /*
     --------------------------------------------
@@ -197,7 +199,6 @@ const tickStock = async (stock) => {
         stock.save(),
         PriceHistory.create(candle),
         pushCandleToCache(stock.symbol, candle),
-        invalidateStockCache(stock.symbol)
     ]);
 };
 
@@ -211,11 +212,12 @@ export const startPriceEngine = () => {
         try {
             /*
             ----------------------------------------
-            Reset at 10:00
+            Reset at 9:50 (pre-market warmup)
             ----------------------------------------
             */
             if (isMarketOpeningMinute()) {
                 await resetDailyOpen();
+                await warmPriceHistoryCache();
             }
 
             /*
@@ -241,7 +243,7 @@ export const startPriceEngine = () => {
 
             /*
             ----------------------------------------
-            Update global overview (IMPORTANT FIX)
+            Update global overview 
             ----------------------------------------
             */
             await updateMarketOverviewCache();

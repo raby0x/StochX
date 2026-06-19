@@ -9,7 +9,7 @@ import PriceHistory from '../models/priceHistory.model.js';
 
 export const getAllStockData = asyncHandler(async (req, res) => {
     const stockData = await Stock.find({ isActive: true })
-        .select('symbol name sector currentPrice openPrice lowPrice highPrice volume rsi macd compositeSignal')
+        .select('symbol name sector currentPrice openPrice lowPrice highPrice dayChange volume rsi macd compositeSignal')
         .lean();
 
     if (stockData.length === 0) throw new ApiError(HTTP_STATUS.NOT_FOUND, 'No Stock Data Found!');
@@ -46,7 +46,7 @@ export const getStockPriceHistory = asyncHandler(async (req, res) => {
     let history = await getHistoryFromCache(symbol);
 
     if(history.length === 0){
-        history = await PriceHistory.find({ symbol }).sort({ date: -1 }).limit(100).lean();
+        history = await PriceHistory.find({ symbol }).sort({ date: 1 }).limit(300).lean();
     }
 
     return new ApiResponse(HTTP_STATUS.OK, 'Price history fetched', {

@@ -184,7 +184,7 @@ export const handleLogout = asyncHandler(async (req, res) => {
         }
     }
 
-    res.clearCookie('authToken', cookieOptions);
+    res.clearCookie('accessToken', cookieOptions);
     res.clearCookie('refreshToken', refreshCookieOptions);
 
     return new ApiResponse(HTTP_STATUS.OK, 'Logged out successfully').send(res);
