@@ -31,10 +31,11 @@ export interface Stock {
   name: string;
   sector: string;
   currentPrice: number;
+  openPrice: number;
   highPrice: number;
   lowPrice: number;
   volume: number;
-  dayChange?: number; // only in overview response
+  dayChange: number; // only in overview response
   rsi?: number;
   macdSignal?: "BUY" | "SELL" | "HOLD";
   compositeSignal?: "STRONG BUY" | "BUY" | "HOLD" | "SELL" | "STRONG SELL";

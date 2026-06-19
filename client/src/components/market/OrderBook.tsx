@@ -34,7 +34,7 @@ export function OrderBook({ symbol }: OrderBookProps) {
     <div className="flex h-full flex-col rounded-xl border border-line bg-panel">
       <div className="border-b border-line px-4 py-3 font-display text-sm font-semibold text-ink">
         Order Book
-        <span className="ml-2 font-mono text-xs text-amber">(placeholder)</span>
+        <span className="ml-2 font-mono text-xs text-amber">(Feature in development)</span>
       </div>
       <div className="flex flex-1 flex-col justify-between gap-1 p-2 font-mono text-xs">
         <div className="space-y-0.5">

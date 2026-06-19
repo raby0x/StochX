@@ -89,7 +89,7 @@ export function Portfolio() {
               <tr>
                 <td colSpan={8} className="px-4 py-6 text-center text-sm text-muted font-sans">
                   No holdings yet.{' '}
-                  <Link to="/trading" className="text-amber hover:underline">Start trading →</Link>
+                  <Link to="/trade" className="text-amber hover:underline">Start trading →</Link>
                 </td>
               </tr>
             )}
