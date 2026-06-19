@@ -19,7 +19,7 @@ export async function verifyEmail(payload: VerifyEmailRequest) {
   )
 }
 
-// Note: server route is /resend-verification-otp (not /resend-verification-email)
+
 export async function resendVerificationEmail(email: string) {
   return unwrapMessage(
     apiClient.post('/auth/resend-verification-otp', { email })

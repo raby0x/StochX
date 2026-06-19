@@ -34,6 +34,5 @@ lerna-debug.log*
 *.sw?
 
 # Server-specific scripts/files
-/server/dataa2.js
-/server/load-test.js
 /server/tests
+/server/scripts/

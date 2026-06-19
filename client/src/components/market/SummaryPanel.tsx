@@ -13,22 +13,36 @@ export function SummaryPanel() {
   // Single shared loading flag — prevents staggered layout shifts
   const [loading, setLoading] = useState(true)
   const [summaryError, setSummaryError] = useState(false)
-  const [tradesError, setTradesError] = useState(false)
+  const [tradesError, setTradesError] = useState('')
 
-  useEffect(() => {
-    let done = 0
-    const finish = () => { done++; if (done === 2) setLoading(false) }
+  const loadDashboard = async () => {
+  setLoading(true)
 
-    fetchPortfolioSummary()
-      .then(setSummary)
-      .catch(() => setSummaryError(true))
-      .finally(finish)
+  const [summaryRes, tradesRes] = await Promise.allSettled([
+    fetchPortfolioSummary(),
+    fetchTradeHistory(1, 5),
+  ])
 
-    fetchTradeHistory(1, 5)
-      .then(({ trades }) => setTrades(trades))
-      .catch(() => setTradesError(true))
-      .finally(finish)
-  }, [])
+  console.log('Summary fetch result:', summaryRes)
+  console.log('Trades fetch result:', tradesRes)
+  if (summaryRes.status === "fulfilled") {
+    setSummary(summaryRes.value)
+  } else {
+    setSummaryError(true)
+  }
+
+  if (tradesRes.status === "fulfilled") {
+    setTrades(tradesRes.value.trades)
+  } else {
+    setTradesError(tradesRes.reason?.response?.data?.message)
+  }
+
+  setLoading(false)
+}
+
+useEffect(() => {
+  loadDashboard()
+}, [])
 
   return (
     <div className="flex h-full flex-col gap-4">
@@ -85,7 +99,7 @@ export function SummaryPanel() {
             ))}
           </div>
         )}
-        {!loading && tradesError && <p className="px-4 py-3 text-sm text-amber">Couldn't reach /trade/history.</p>}
+        {!loading && tradesError && <p className="px-4 py-3 text-sm text-amber">{tradesError}</p>}
         {!loading && !tradesError && trades.length === 0 && <p className="px-4 py-3 text-sm text-muted">No trades yet.</p>}
         {!loading && !tradesError && trades.length > 0 && (
           <div className="scroll-thin flex-1 overflow-y-auto">
