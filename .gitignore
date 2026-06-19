@@ -1,14 +1,39 @@
-# Node
+# Dependencies
 node_modules/
+
+# Build outputs
 dist/
 build/
+dist-ssr/
 
-# Env files
+# Environment files
 .env
 .env.local
+*.local
 
 # Logs
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# OS
+# OS files
 .DS_Store
+
+# IDE / Editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Server-specific scripts/files
+/server/dataa2.js
+/server/load-test.js
+/server/tests
