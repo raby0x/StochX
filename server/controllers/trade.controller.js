@@ -6,6 +6,9 @@ import Portfolio from '../models/portfolio.model.js';
 import Trade from '../models/trade.model.js';
 import User from '../models/user.model.js';
 
+
+
+
 // ── get live price — Redis first, MongoDB fallback ────────────
 const getLivePrice = async (symbol) => {
     try {
@@ -179,7 +182,7 @@ export const executeSell = asyncHandler(async (req, res) => {
 // ── GET /api/trade/history ────────────────────────────────────
 export const getTradeHistory = asyncHandler(async (req, res) => {
     const userId = req.user._id;
-    const { symbol, type, page = 1, limit = 20 } = req.query;
+    const { symbol, type, page = 1, limit = 10 } = req.query;
 
     const filter = { userId };
     if (symbol) filter.symbol = symbol.toUpperCase();

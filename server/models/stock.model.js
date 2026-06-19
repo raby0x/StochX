@@ -59,7 +59,11 @@ const stockSchema = new mongoose.Schema(
             type: String, 
             default: 'HOLD' 
         },
-
+        dayChange:{
+            type: Number,
+            required: true,
+            default: 0
+        },
         volatility: {
             type: Number,
             required: true

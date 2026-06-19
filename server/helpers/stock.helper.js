@@ -7,28 +7,71 @@ export const getHistoryFromCache = async (symbol) => {
 
     const len = await redisClient.lLen(key);
 
-    if (len > 0) {
+    if (len >= 300) {
         const raw = await redisClient.lRange(key, 0, 299);
 
-        return raw.map((c) => JSON.parse(c)).reverse();
+        return raw
+            .map(JSON.parse)
+            .sort((a,b)=>a.date-b.date);
     }
 
-    const history = await PriceHistory.find({ symbol })
-        .sort({ date: -1 })
+
+    const history = await PriceHistory.find({symbol})
+        .sort({date:-1})
         .limit(300)
-        .select('-_id symbol date open high low close volume')
         .lean();
 
-    if (history.length > 0) {
+
+    if(history.length){
+
+        await redisClient.del(key);
+
         const pipeline = redisClient.multi();
-        for (const candle of history) {
-            pipeline.rPush(key, JSON.stringify(candle));
+
+        for(const candle of history){
+            pipeline.rPush(
+                key,
+                JSON.stringify(candle)
+            );
         }
 
         await pipeline.exec();
+
+        await redisClient.lTrim(key,0,299);
     }
-    history.reverse();
-    return history;
+
+
+    return history.reverse();
+};
+
+
+export const warmPriceHistoryCache = async () => {
+    const stocks = await Stock.find({ isActive: true }).lean();
+
+    for (const stock of stocks) {
+        const key = `stock:${stock.symbol}:history`;
+
+        const history = await PriceHistory.find({ symbol: stock.symbol })
+            .sort({ date: 1 }) // oldest → newest (IMPORTANT)
+            .limit(300)
+            .lean();
+
+        if (!history.length) continue;
+
+        await redisClient.del(key);
+
+        const pipeline = redisClient.multi();
+
+        for (const candle of history) {
+            pipeline.lPush(key, JSON.stringify(candle));
+        }
+
+        await pipeline.exec();
+
+        await redisClient.lTrim(key, 0, 299);
+    }
+
+    console.log('[Engine] Cache warm completed');
 };
 
 export const pushCandleToCache = async (symbol, candle) => {

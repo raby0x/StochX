@@ -23,7 +23,7 @@ export const isMarketOpen = () => {
 // Market open reset trigger (first tick start)
 export const isMarketOpeningMinute = () => {
     const now = new Date();
-    return now.getHours() === 10 && now.getMinutes() === 1;
+    return now.getHours() === 9 && now.getMinutes() === 50;
 };
 
 // Market close snapshot (no trading here)
