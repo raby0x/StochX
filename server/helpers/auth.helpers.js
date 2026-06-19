@@ -45,7 +45,7 @@ export const setAuthCookies = async (res, user) => {
     user.refreshToken = await hashToken(refreshToken);
     await user.save({ validateBeforeSave: false });
 
-    res.cookie('authToken', accessToken, cookieOptions);
+    res.cookie('accessToken', accessToken, cookieOptions);
     res.cookie('refreshToken', refreshToken, refreshCookieOptions);
 
     return { accessToken, refreshToken };

@@ -27,9 +27,9 @@ const stockSchema = new mongoose.Schema(
             type: Number,
             required: true
         },
-        openPrice:{
+        openPrice: {
             type: Number,
-            required:true
+            required: true
         },
         highPrice: {
             type: Number,
@@ -47,6 +47,19 @@ const stockSchema = new mongoose.Schema(
             type: Number,
             required: true
         },
+        rsi: { 
+            type: Number, 
+            default: 50 
+        },
+        macdSignal: { 
+            type: String, 
+            default: 'HOLD' 
+        },
+        compositeSignal: { 
+            type: String, 
+            default: 'HOLD' 
+        },
+
         volatility: {
             type: Number,
             required: true

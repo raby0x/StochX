@@ -1,5 +1,14 @@
-/server/.env.local
-index.html
-server/loadtest.js
-server/node_modules
-dataseeder.js
+# Node
+node_modules/
+dist/
+build/
+
+# Env files
+.env
+.env.local
+
+# Logs
+*.log
+
+# OS
+.DS_Store

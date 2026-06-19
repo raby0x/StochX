@@ -24,7 +24,7 @@ const userSchema = new mongoose.Schema(
         },
         balance: {
             type: Number,
-            default: 10_000,
+            default: 10_0000,
             min: [0, 'Balance cannot be negative']
         },
         isEmailVerified: {

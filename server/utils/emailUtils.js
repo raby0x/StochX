@@ -5,7 +5,7 @@ import {
     EMAIL_PORT,
     EMAIL_USER,
     EMAIL_PASS,
-    FRONTEND_URL
+    CLIENT_ORIGIN,
 } from '../config/env.config.js';
 
 const transporter = EMAIL_CONFIGURED
@@ -30,13 +30,13 @@ const escapeHtml = (value) =>
 
 /**
  * StochX branded HTML for email verification (OTP).
- * @param {{ name: string; otp: string; frontendUrl: string }} params
+ * @param {{ name: string; otp: string; clientUrl: string }} params
  */
-export const buildVerificationEmailHtml = ({ name, otp, frontendUrl }) => {
+export const buildVerificationEmailHtml = ({ name, otp, clientUrl }) => {
     const safeName = escapeHtml(name);
     const safeOtp = escapeHtml(otp);
     const year = new Date().getFullYear();
-    const safeUrlLabel = escapeHtml(frontendUrl);
+    const safeUrlLabel = escapeHtml(clientUrl);
 
     return `<!DOCTYPE html>
 <html>
@@ -72,7 +72,7 @@ export const buildVerificationEmailHtml = ({ name, otp, frontendUrl }) => {
                 If you did not request this verification code, you can safely ignore this email.
               </p>
               <div style="text-align:center;margin-top:35px;">
-                <a href="${frontendUrl}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:14px 30px;border-radius:10px;font-weight:600;font-size:16px;">Open StochX</a>
+                <a href="${clientUrl}" style="display:inline-block;background:#2563eb;color:#ffffff;text-decoration:none;padding:14px 30px;border-radius:10px;font-weight:600;font-size:16px;">Open StochX</a>
               </div>
             </td>
           </tr>
@@ -80,7 +80,7 @@ export const buildVerificationEmailHtml = ({ name, otp, frontendUrl }) => {
             <td style="background:#f8fafc;padding:25px;text-align:center;color:#94a3b8;font-size:13px;">
               <p style="margin:0;">© ${year} StochX. All rights reserved.</p>
               <p style="margin-top:8px;">Secure • Fast • Reliable Trading</p>
-              <p style="margin-top:12px;"><a href="${frontendUrl}" style="color:#64748b;">${safeUrlLabel}</a></p>
+              <p style="margin-top:12px;"><a href="${clientUrl}" style="color:#64748b;">${safeUrlLabel}</a></p>
             </td>
           </tr>
         </table>
@@ -108,11 +108,10 @@ const sendMail = async ({ to, subject, text, html }) => {
 
 export const sendVerificationOtpEmail = async (email, otp, name) => {
     const subject = 'StochX email verification code';
-    const text = `Hello ${name},\n\nYour StochX verification code is ${otp}. It expires in 10 minutes.\n\nIf you did not request this code, please ignore this email.\n\nContinue: ${FRONTEND_URL}`;
+    const text = `Hello ${name},\n\nYour StochX verification code is ${otp}. It expires in 10 minutes.\n\nIf you did not request this code, please ignore this email.`;
     const html = buildVerificationEmailHtml({
         name,
         otp,
-        frontendUrl: FRONTEND_URL
     });
 
     await sendMail({ to: email, subject, text, html });

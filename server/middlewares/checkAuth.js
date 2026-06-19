@@ -18,7 +18,7 @@ const extractToken = (req) => {
         return raw.length ? raw : null;
     }
 
-    const cookieToken = req.cookies?.authToken;
+    const cookieToken = req.cookies?.accessToken;
     if (typeof cookieToken === 'string' && cookieToken.trim().length) {
         return cookieToken.trim();
     }

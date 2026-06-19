@@ -14,7 +14,7 @@ import { authLimiter } from '../middlewares/rateLimiter.js';
 const authRouter = Router();
 
 authRouter.post('/sign-up', authLimiter, handleSignUp);
-authRouter.post('/verify-email', authLimiter, handleVerifyEmail);
+authRouter.post('/verify-email',  handleVerifyEmail);
 authRouter.post('/resend-verification-otp', authLimiter, handleResendVerificationOtp);
 authRouter.post('/sign-in', authLimiter, handleSignIn);
 authRouter.post('/refresh-token', authLimiter, handleRefreshToken);

@@ -5,10 +5,11 @@ import priceHistory from '../models/priceHistory.model.js';
 import StockFinancials from '../models/stockFinancials.model.js';
 import { getHistoryFromCache, updateMarketOverviewCache } from '../helpers/stock.helper.js';
 import redisClient from '../config/redis.config.js';
+import PriceHistory from '../models/priceHistory.model.js';
 
 export const getAllStockData = asyncHandler(async (req, res) => {
     const stockData = await Stock.find({ isActive: true })
-        .select('symbol name sector currentPrice lowPrice highPrice volume')
+        .select('symbol name sector currentPrice openPrice lowPrice highPrice volume rsi macd compositeSignal')
         .lean();
 
     if (stockData.length === 0) throw new ApiError(HTTP_STATUS.NOT_FOUND, 'No Stock Data Found!');
@@ -42,7 +43,11 @@ export const getStockPriceHistory = asyncHandler(async (req, res) => {
         throw new ApiError(HTTP_STATUS.BAD_REQUEST, 'Symbol is required');
     }
 
-    const history = await getHistoryFromCache(symbol);
+    let history = await getHistoryFromCache(symbol);
+
+    if(history.length === 0){
+        history = await PriceHistory.find({ symbol }).sort({ date: -1 }).limit(100).lean();
+    }
 
     return new ApiResponse(HTTP_STATUS.OK, 'Price history fetched', {
         symbol,

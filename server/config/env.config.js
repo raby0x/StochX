@@ -1,8 +1,8 @@
 import { config } from 'dotenv';
 
-config({ path: '.env.local' });
+config({ path: '.env' });
 
-const requiredVars = ['PORT', 'MONGO_URI', 'JWT_SECRET', 'JWT_REFRESH_SECRET', 'CLIENT_ORIGIN', 'FRONTEND_URL'];
+const requiredVars = ['PORT', 'MONGO_URI', 'JWT_SECRET', 'JWT_REFRESH_SECRET', 'CLIENT_ORIGIN'];
 const missingVars = requiredVars.filter((key) => !process.env[key]);
 
 if (missingVars.length) {
@@ -15,12 +15,11 @@ export const {
     CLIENT_ORIGIN,
     JWT_SECRET,
     JWT_REFRESH_SECRET,
-    FRONTEND_URL,
     EMAIL_HOST,
     EMAIL_PORT,
     EMAIL_USER,
     EMAIL_PASS,
-    DB_NAME = 'tradex-db',
+    DB_NAME = 'stochx-db',
     ACCESS_TOKEN_EXPIRES_IN = '15m',
     REFRESH_TOKEN_EXPIRES_IN = '7d',
     MARKET_SESSION_TTL

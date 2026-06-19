@@ -1,14 +1,16 @@
 import express from 'express';
 import { PORT, CLIENT_ORIGIN } from './config/env.config.js';
-import { connectToDataBase } from './config/db.config.js';
 import cookieParser from 'cookie-parser';
 import helmet from 'helmet';
 import cors from 'cors';
 import morgan from 'morgan';
 import { globalErrorHandler } from './middlewares/errorMiddleware.js';
 import authRouter from './routes/auth.routes.js';
-import { apiLimiter } from './middlewares/rateLimiter.js';
 import stockRouter from './routes/stock.routes.js';
+import tradeRouter from './routes/trade.routes.js';
+import watchlistRouter from './routes/watchlist.route.js';
+import { apiLimiter } from './middlewares/rateLimiter.js';
+import portfolioRouter from './routes/portfolio.routes.js';
 
 const app = express();
 
@@ -27,34 +29,46 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 app.use(helmet());
-app.use(cors({
-    origin:       "*", 
-    credentials: true,                   
-    methods:     ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization']
-}))
+app.use(
+    cors({
+        origin: CLIENT_ORIGIN,
+        credentials: true,
+        methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+        allowedHeaders: ['Content-Type', 'Authorization']
+    })
+);
 app.use(morgan('dev'));
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
-// app.use(apiLimiter);
+//app.use(apiLimiter); // enable in production
+
+app.get('/api/health', (req, res) => {
+    res.status(200).json({
+        status: 'OK',
+        message: 'StochX API is running',
+        pid: process.pid,
+        time: new Date().toISOString()
+    });
+});
 
 app.use('/api/auth', authRouter);
-app.use('/api/stock',stockRouter);
+app.use('/api/stock', stockRouter);
+app.use('/api/trade', tradeRouter);
+app.use('/api/watchlist', watchlistRouter);
+app.use('/api/portfolio', portfolioRouter);
 
-app.get('/', (req, res) => {
-    res.status(200).json({ message: 'StochX API ON FULL POWER MODE!' });
-});
+
+
 
 app.use((req, res) => {
     res.status(404).json({
-        status: 'Failed',
+        success: false,
         statusCode: 404,
-        message: 'Route not found'
+        message: `Route ${req.originalUrl} not found`
     });
 });
 
 app.use(globalErrorHandler);
 
 export default app;
-
