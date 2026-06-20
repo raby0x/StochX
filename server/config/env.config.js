@@ -22,7 +22,8 @@ export const {
     DB_NAME = 'stochx-db',
     ACCESS_TOKEN_EXPIRES_IN = '15m',
     REFRESH_TOKEN_EXPIRES_IN = '7d',
-    MARKET_SESSION_TTL
+    MARKET_SESSION_TTL,
+    RESEND_API_KEY
 } = process.env;
 
 export const EMAIL_CONFIGURED = Boolean(EMAIL_HOST && EMAIL_PORT && EMAIL_USER && EMAIL_PASS);

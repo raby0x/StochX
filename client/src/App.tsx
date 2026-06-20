@@ -1,25 +1,31 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import { AppShell } from '@/components/layout/AppShell'
-import { ProtectedRoute } from '@/components/layout/ProtectedRoute'
-import { GuestRoute } from '@/components/layout/GuestRoute'
-import { Login } from '@/pages/Login'
-import { SignUp } from '@/pages/SignUp'
-import { VerifyEmail } from '@/pages/VerifyEmail'
-import { Dashboard } from '@/pages/Dashboard'
-import { Trading } from '@/pages/Trading'
-import { TradeHistory } from '@/pages/TradeHistory'
-import { Portfolio } from '@/pages/Portfolio'
-import { StockDetail } from '@/pages/StockDetail'
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { AppShell } from "@/components/layout/AppShell";
+import { ProtectedRoute } from "@/components/layout/ProtectedRoute";
+import { GuestRoute } from "@/components/layout/GuestRoute";
+import { Login } from "@/pages/Login";
+import { SignUp } from "@/pages/SignUp";
+import { VerifyEmail } from "@/pages/VerifyEmail";
+import { Dashboard } from "@/pages/Dashboard";
+import { Trading } from "@/pages/Trading";
+import { TradeHistory } from "@/pages/TradeHistory";
+import { Portfolio } from "@/pages/Portfolio";
+import { StockDetail } from "@/pages/StockDetail";
+import { config } from "./config";
 
 export default function App() {
+
   return (
     <BrowserRouter>
       <Routes>
         {/* Guest-only: redirect to dashboard if already logged in */}
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/verify-email" element={<VerifyEmail />} />
+          {config.nodeEnv !== "production" && (
+            <>
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
+            </>
+          )}
         </Route>
 
         {/* Protected: redirect to login if not authenticated */}
@@ -34,5 +40,5 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
