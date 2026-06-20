@@ -11,16 +11,22 @@ import { TradeHistory } from '@/pages/TradeHistory'
 import { Portfolio } from '@/pages/Portfolio'
 import { StockDetail } from '@/pages/StockDetail'
 import {Chart} from '@/pages/Chart'
+import { config } from "./config";
 
 export default function App() {
+
   return (
     <BrowserRouter>
       <Routes>
         {/* Guest-only: redirect to dashboard if already logged in */}
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
-          <Route path="/signup" element={<SignUp />} />
-          <Route path="/verify-email" element={<VerifyEmail />} />
+          {config.nodeEnv !== "production" && (
+            <>
+              <Route path="/signup" element={<SignUp />} />
+              <Route path="/verify-email" element={<VerifyEmail />} />
+            </>
+          )}
         </Route>
 
         {/* Protected: redirect to login if not authenticated */}
@@ -36,5 +42,5 @@ export default function App() {
         </Route>
       </Routes>
     </BrowserRouter>
-  )
+  );
 }

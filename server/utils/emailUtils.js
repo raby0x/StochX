@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import {Resend} from 'resend';
 import {
     EMAIL_CONFIGURED,
     EMAIL_HOST,
@@ -6,19 +6,14 @@ import {
     EMAIL_USER,
     EMAIL_PASS,
     CLIENT_ORIGIN,
+    RESEND_API_KEY
 } from '../config/env.config.js';
 
-const transporter = EMAIL_CONFIGURED
-    ? nodemailer.createTransport({
-          host: EMAIL_HOST,
-          port: Number(EMAIL_PORT),
-          secure: Number(EMAIL_PORT) === 465,
-          auth: {
-              user: EMAIL_USER,
-              pass: EMAIL_PASS
-          }
-      })
-    : null;
+
+
+const resend = new Resend(RESEND_API_KEY);
+
+
 
 const escapeHtml = (value) =>
     String(value)
@@ -92,18 +87,22 @@ export const buildVerificationEmailHtml = ({ name, otp, clientUrl }) => {
 };
 
 const sendMail = async ({ to, subject, text, html }) => {
-    if (!transporter) {
+    if (!resend) {
         console.log('[Email fallback] no SMTP configuration found. Skipping send to:', to);
         return;
     }
 
-    await transporter.sendMail({
+    const{data, error} = await resend.emails.send({
         from: `StochX <${EMAIL_USER}>`,
         to,
         subject,
         text,
         html
     });
+    if (error) {
+        console.error('Error sending email via Resend:', error);
+        throw new Error('Failed to send email');
+    }
 };
 
 export const sendVerificationOtpEmail = async (email, otp, name) => {

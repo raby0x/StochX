@@ -34,5 +34,6 @@ lerna-debug.log*
 *.sw?
 
 # Server-specific scripts/files
+
 /server/tests
 /server/scripts/
