@@ -1,6 +1,6 @@
 import { LineChart, Clock3 } from "lucide-react";
 
-const Chart = () => {
+export function Chart() {
   return (
     <div className="flex min-h-[500px] flex-col items-center justify-center rounded-xl border border-line bg-panel">
 
@@ -28,4 +28,3 @@ const Chart = () => {
   )
 }
 
-export default Chart

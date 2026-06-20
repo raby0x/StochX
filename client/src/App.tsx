@@ -10,7 +10,7 @@ import { Trading } from '@/pages/Trading'
 import { TradeHistory } from '@/pages/TradeHistory'
 import { Portfolio } from '@/pages/Portfolio'
 import { StockDetail } from '@/pages/StockDetail'
-import Chart from './pages/Chart'
+import {Chart} from '@/pages/Chart'
 
 export default function App() {
   return (
