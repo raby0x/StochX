@@ -36,7 +36,7 @@ export function useWatchlist() {
   return { watchlist, loading: watchlistLoading, isWatched, toggle }
 }
 
-/** Seed the watchlist store. Call once inside AppShell. */
+
 export function useWatchlistSeed() {
   const setWatchlist = useMarketStore((s) => s.setWatchlist)
   const setWatchlistLoading = useMarketStore((s) => s.setWatchlistLoading)

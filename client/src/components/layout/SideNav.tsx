@@ -1,14 +1,15 @@
 import { NavLink } from 'react-router-dom'
-import { LayoutGrid, CandlestickChart, History, Wallet, LogOut } from 'lucide-react'
+import { LayoutGrid,  History, Wallet, LogOut, LineChart, ArrowLeftRight } from 'lucide-react'
 import { clsx } from 'clsx'
 import { logout as logoutRequest } from '@/api/auth'
 import { useAuthStore } from '@/store/auth'
 
 const NAV_ITEMS = [
-  { to: '/', label: 'Overview', icon: LayoutGrid, end: true },
-  { to: '/trade', label: 'Trade', icon: CandlestickChart },
+  { to: '/', label: 'Dashboard', icon: LayoutGrid, end: true },
+  { to: '/trade', label: 'Trade', icon: ArrowLeftRight },
   { to: '/history', label: 'Trade History', icon: History },
   { to: '/portfolio', label: 'Portfolio', icon: Wallet },
+  { to: '/chart', label: 'Chart', icon: LineChart },
 ]
 
 export function SideNav() {

@@ -13,14 +13,14 @@ export async function sellStock(order: TradeRequest) {
 
 // GET /api/trade/history?page=&limit=
 export async function fetchTradeHistory(page = 1, limit = 20) {
-  return unwrap<{ trades: Trade[]; pagination: Pagination }>(
+  return unwrap<{ trades: Trade[]; pagination: Pagination; message?: string }>(
     apiClient.get('/trade/history', { params: { page, limit } })
   )
 }
 
 // GET /api/trade/history/:symbol
 export async function fetchTradeHistoryBySymbol(symbol: string) {
-  return unwrap<{ trades: Trade[] }>(
+  return unwrap<{ trades: Trade[]; message?: string }>(
     apiClient.get(`/trade/history/${symbol}`)
   )
 }

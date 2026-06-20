@@ -11,7 +11,7 @@ import { TradeHistory } from "@/pages/TradeHistory";
 import { Portfolio } from "@/pages/Portfolio";
 import { StockDetail } from "@/pages/StockDetail";
 import { config } from "./config";
-
+import {Chart} from "@pages/Chart";
 export default function App() {
 
   return (
@@ -36,6 +36,7 @@ export default function App() {
             <Route path="stock/:symbol" element={<StockDetail />} />
             <Route path="history" element={<TradeHistory />} />
             <Route path="portfolio" element={<Portfolio />} />
+            <Route path="chart" element={<Chart />} />
           </Route>
         </Route>
       </Routes>
